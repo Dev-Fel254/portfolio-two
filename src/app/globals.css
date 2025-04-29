@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.5rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    /* Portfolio dark blue theme */
+    --background: 218 54% 10%;
+    --foreground: 0 0% 98%;
+    --card: 218 54% 10%;
+    --card-foreground: 0 0% 98%;
+    --popover: 218 54% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 218 44% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 218 44% 15%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 218 44% 15%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 218 44% 15%;
+    --input: 218 44% 15%;
+    --ring: 240 4.9% 83.9%;
+
+    /* Custom portfolio colors */
+    --dark-blue: 218 54% 10%;
+    --light-blue: 212 75% 56%;
+    --orange: 18 83% 60%;
+    --pink: 336 73% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-[#f26b63] via-[#dd8857] to-[#e283a4];
+  }
+
+  .dark-background {
+    @apply bg-[#0b1329];
+  }
+
+  .transition-normal {
+    @apply transition duration-300 ease-in-out;
+  }
+
+  .icon-container {
+    @apply p-[10px] inline-block transition-normal hover:-translate-y-[3px] hover:text-orange-500;
+  }
+
+  .gradient-bg-footer {
+    @apply bg-gradient-to-b from-[#0b1329] to-[#0d172d];
+  }
+
+  .gradient-bg-hero {
+    @apply bg-gradient-to-b from-[#0b1329] to-[#0d172d];
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .container-custom {
+    @apply w-[90%] max-w-7xl mx-auto md:px-12 lg:px-16;
+  }
+  
+  /* Custom cursor styles */
+  .cursor-none {
+    cursor: none !important;
+  }
+  
+  .cursor-none * {
+    cursor: none !important;
+  }
+  
+  /* Glitter effect styles */
+  .glitter-container {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .glitter-particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.8;
+    transform: scale(1);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    z-index: 10;
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.3);
+  }
+}
