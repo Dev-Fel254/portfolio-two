@@ -35,7 +35,7 @@ export default function HeroSection() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="text-2xl md:text-4xl font-semibold gradient-text"
         >
-          A Software Developer
+          A Network Engineer
         </motion.h2>
 
         <motion.p
@@ -44,9 +44,7 @@ export default function HeroSection() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="max-w-xl text-gray-400 text-base md:text-lg"
         >
-          I&apos;m passionate about creating innovative web and mobile applications.
-          With expertise in technologies like Typescript, SQL, C# and Linux Bash, I bring your
-          ideas to life from front to back. Let&apos;s collaborate and build something great together.
+          I&apos;m Felix Odhiambo , a network engineering professional passionate about designing, optimizing, and securing enterprise networks. I build scalable, resilient, and efficient connectivity solutions that empower organizations to communicate seamlessly.
         </motion.p>
 
         <motion.div
@@ -55,12 +53,13 @@ export default function HeroSection() {
           transition={{ duration: 0.5, delay: 0.4 }}
           className="pt-4"
         >
-          <Link
+          <a
             href="/resume.pdf"
+            download="Felix_Odhiambo_Resume.pdf"
             className="inline-flex items-center space-x-2 bg-gray-800 border border-gray-700 px-6 py-3 rounded-md text-sm font-medium hover:bg-gray-700 transition-colors duration-300"
           >
             <span>Download Resume</span>
-          </Link>
+          </a>
         </motion.div>
       </div>
     </section>

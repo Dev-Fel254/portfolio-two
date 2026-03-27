@@ -19,21 +19,38 @@ export default function ContactSection() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    setTimeout(() => {
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "58ecba1e-14f3-41e7-8487-cbb300975c8e",
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        }),
+      });
+      
+      const result = await response.json();
+      if (result.success) {
+        setSubmitSuccess(true);
+        setFormData({ name: '', email: '', message: '' });
+      }
+    } catch (error) {
+      console.error("Error submitting form", error);
+    } finally {
       setIsSubmitting(false);
-      setSubmitSuccess(true);
-      setFormData({ name: '', email: '', message: '' });
-
-      // Reset success message after 3 seconds
       setTimeout(() => {
         setSubmitSuccess(false);
       }, 3000);
-    }, 1000);
+    }
   };
 
   return (
@@ -66,7 +83,7 @@ export default function ContactSection() {
 
           <div className="flex space-x-6 mb-8">
             <a
-              href="https://github.com/username"
+              href="https://github.com/dev-Fel254"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-orange-500 transition-colors"
@@ -74,7 +91,7 @@ export default function ContactSection() {
               <FaGithub size={24} />
             </a>
             <a
-              href="https://twitter.com/username"
+              href="https://x.com/Fello05064073"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-orange-500 transition-colors"
@@ -82,7 +99,7 @@ export default function ContactSection() {
               <FaTwitter size={24} />
             </a>
             <a
-              href="https://linkedin.com/in/username"
+              href="https://www.linkedin.com/in/felix-odhiambo-/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-orange-500 transition-colors"
@@ -93,10 +110,7 @@ export default function ContactSection() {
 
           <div className="space-y-3">
             <p className="text-gray-300">
-              <span className="font-semibold">Email:</span> <a href="mailto:contact@example.com" className="text-orange-500 hover:underline">contact@example.com</a>
-            </p>
-            <p className="text-gray-300">
-              <span className="font-semibold">Location:</span> San Francisco, CA
+              <span className="font-semibold">Email:</span> <a href="mailto:felodhi@gmail.com" className="text-orange-500 hover:underline">felodhi@gmail.com</a>
             </p>
           </div>
         </motion.div>

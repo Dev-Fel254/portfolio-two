@@ -9,7 +9,7 @@ import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 const projects = [
   {
     id: 'project1',
-    title: 'Lorem Ipsum Ventures',
+    title: 'Coming Soon',
     description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod, nisl eget aliquam ultricies, nunc nisl aliquet nunc, quis aliquam nisl nunc quis nisl. Nullam euismod, nisl eget aliquam ultricies, nunc nisl aliquet nunc.',
     image: '/projects/project1.jpg',
     technologies: ['NEXT JS', 'TYPESCRIPT', 'TAILWIND CSS', 'NODE JS', 'EXPRESS', 'MONGODB'],
@@ -19,7 +19,7 @@ const projects = [
   },
   {
     id: 'project2',
-    title: 'Dolor Sit Analytics',
+    title: 'Coming Soon',
     description: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.',
     image: '/projects/project2.jpg',
     technologies: ['REACT', 'TYPESCRIPT', 'TAILWIND CSS', 'NODE JS', 'EXPRESS', 'MONGODB'],
@@ -29,7 +29,7 @@ const projects = [
   },
   {
     id: 'project3',
-    title: 'Consectetur Platform',
+    title: 'Coming Soon',
     description: 'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.',
     image: '/projects/project3.jpg',
     technologies: ['NEXT JS', 'TYPESCRIPT', 'CSS', 'PYTHON', 'FASTAPI', 'POSTGRESQL'],
@@ -39,7 +39,7 @@ const projects = [
   },
   {
     id: 'project4',
-    title: 'Adipiscing System',
+    title: 'Coming Soon',
     description: 'Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae.',
     image: '/projects/project4.jpg',
     technologies: ['TYPESCRIPT', 'REACT', 'MATERIAL UI', 'NODE JS', 'EXPRESS', 'POSTGRESQL'],
@@ -49,7 +49,7 @@ const projects = [
   },
   {
     id: 'project5',
-    title: 'Tempor Incididunt',
+    title: 'Coming Soon',
     description: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
     image: '/projects/project5.jpg',
     technologies: ['NEST JS', 'TYPESCRIPT', 'TAILWIND CSS', 'NEXT JS', 'POSTGRESQL', 'AZURE'],
@@ -82,7 +82,7 @@ export default function ProjectsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
             viewport={{ once: true }}
-            className="relative grid md:grid-cols-12 items-center gap-6"
+            className="relative grid md:grid-cols-12 items-center gap-6 group"
           >
             {/* Project image - alternating left/right based on index */}
             <div
@@ -96,10 +96,20 @@ export default function ProjectsSection() {
                   src={project.image}
                   alt={project.title}
                   fill
-                  className="object-cover opacity-70 hover:opacity-100 transition duration-300"
+                  className="object-cover opacity-70 group-hover:opacity-100 transition duration-300"
                   placeholder="blur"
                   blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60luDQAAAABJRU5ErkJggg=="
                 />
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-orange-500 text-white py-2 px-4 rounded-md text-sm font-semibold hover:bg-orange-600 transition-colors"
+                  >
+                    Click to preview
+                  </a>
+                </div>
               </div>
             </div>
 

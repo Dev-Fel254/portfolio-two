@@ -1,14 +1,15 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
 const navItems = [
   { name: "intro", href: "#intro" },
   { name: "about", href: "#about" },
-  { name: "projects", href: "#projects" },
+  { name: "timeline", href: "#timeline" },
+  { name: "skills", href: "#skills" },
+  { name: "education", href: "#education" },
   { name: "contact", href: "#contact" },
 ];
 
@@ -36,18 +37,7 @@ export default function Header() {
       }`}
     >
       <nav className="flex items-center justify-between md:justify-center md:gap-4 w-full">
-        <div>
-          <Link className="text-orange-400" href="/">
-            <Image
-              src="/profile-placeholder.jpg"
-              alt="logo"
-              width={40}
-              height={40}
-              className="rounded-full"
-              priority
-            />
-          </Link>
-        </div>
+        <div className="md:hidden"></div>
 
         <div>
           <button
@@ -103,29 +93,24 @@ export default function Header() {
 
         {/* Mobile menu */}
         <aside
-          className={`fixed z-40 flex md:hidden right-0 top-0 h-screen bg-black-600 w-full py-[50px] px-[10px] justify-center items-center transition-all duration-500 ease-in-out ${
+          className={`fixed z-40 flex md:hidden right-0 top-0 h-screen bg-black-600 w-3/4 py-[50px] px-[10px] justify-center items-center transition-all duration-500 ease-in-out ${
             isMenuOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          <nav className="w-full flex flex-col items-center justify-between py-5 space-y-9 text-lg">
-            <ol className="flex flex-col space-y-5 flex-1 justify-evenly w-full">
+          <nav className="w-full flex flex-col items-center justify-center py-5 space-y-9 text-lg">
+            <ol className="flex flex-col space-y-5 flex-1 justify-evenly w-full pr-20">
               {navItems.map((item) => (
-                <li key={item.name}>
+                <li key={item.name} className="w-full text-center">
                   <Link
-                    className="capitalize duration-200 ease-in-out hover:text-orange-500 flex flex-col md:space-x-1 md:space-y-0 space-y-1 md:flex-row text-center md:items-center font-medium md:p-[10px]"
+                    className="capitalize duration-200 ease-in-out hover:text-orange-500 inline-block py-2"
                     href={item.href}
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    <span className="md:text-lg">{item.name}</span>
+                    <span>{item.name}</span>
                   </Link>
                 </li>
               ))}
             </ol>
-            <div className="p-[1px] bg-gradient-text rounded-[13px]">
-              <button className="font-medium text-lg text-white w-full hover:text-orange-500 transition-colors ease-in-out py-2 px-5 bg-black-400 rounded-xl xl:text-2xl">
-                Contact me
-              </button>
-            </div>
           </nav>
         </aside>
       </nav>
