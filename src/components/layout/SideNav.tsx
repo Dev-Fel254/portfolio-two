@@ -1,19 +1,18 @@
 "use client";
 
 import React from 'react';
-import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
-  FaCode,
-  FaFigma,
-  FaGithub,
   FaTerminal,
-  FaDocker,
   FaLinux,
-  FaRocket
+  FaServer,
+  FaDatabase,
+  FaCloud,
+  FaNetworkWired,
+  FaEthernet,
+  FaWifi
 } from 'react-icons/fa';
-import { FaMicrosoft } from 'react-icons/fa6';
-import { SiVercel, SiNetlify } from 'react-icons/si';
+import { SiCisco, SiJunipernetworks } from 'react-icons/si';
 
 interface SideNavProps {
   position: 'left' | 'right';
@@ -21,56 +20,38 @@ interface SideNavProps {
 
 const leftLinks = [
   {
-    id: "vscode",
-    title: "Visual Studio Code",
-    href: "https://code.visualstudio.com/",
-    icon: <FaCode size={30} />
-  },
-  {
-    id: "figma",
-    title: "Figma",
-    href: "https://www.figma.com/",
-    icon: <FaFigma size={30} />
-  },
-  {
-    id: "github",
-    title: "Github",
-    href: "https://www.github.com/",
-    icon: <FaGithub size={30} />
-  },
-  {
     id: "terminal",
     title: "Terminal",
     href: "https://www.gnu.org/software/bash/",
     icon: <FaTerminal size={30} />
   },
   {
-    id: "azure",
-    title: "Azure",
-    href: "https://azure.microsoft.com",
-    icon: <FaMicrosoft size={30} />
+    id: "server",
+    title: "Server",
+    href: "#",
+    icon: <FaServer size={30} />
+  },
+  {
+    id: "database",
+    title: "Database",
+    href: "#",
+    icon: <FaDatabase size={30} />
+  },
+  {
+    id: "cloud",
+    title: "Cloud",
+    href: "#",
+    icon: <FaCloud size={30} />
+  },
+  {
+    id: "cisco",
+    title: "Cisco",
+    href: "https://www.cisco.com/",
+    icon: <SiCisco size={30} />
   },
 ];
 
 const rightLinks = [
-  {
-    id: "docker",
-    title: "Docker",
-    href: "https://www.docker.com/",
-    icon: <FaDocker size={30} />
-  },
-  {
-    id: "vercel",
-    title: "Vercel",
-    href: "https://vercel.com/",
-    icon: <SiVercel size={30} />
-  },
-  {
-    id: "netlify",
-    title: "Netlify",
-    href: "https://www.netlify.com/",
-    icon: <SiNetlify size={30} />
-  },
   {
     id: "linux",
     title: "Linux",
@@ -78,10 +59,28 @@ const rightLinks = [
     icon: <FaLinux size={30} />
   },
   {
-    id: "postman",
-    title: "Postman",
-    href: "https://www.postman.com/",
-    icon: <FaRocket size={30} />
+    id: "network-wired",
+    title: "Network",
+    href: "#",
+    icon: <FaNetworkWired size={30} />
+  },
+  {
+    id: "ethernet",
+    title: "Ethernet",
+    href: "#",
+    icon: <FaEthernet size={30} />
+  },
+  {
+    id: "juniper",
+    title: "Juniper",
+    href: "https://www.juniper.net/",
+    icon: <SiJunipernetworks size={30} />
+  },
+  {
+    id: "wifi",
+    title: "Wi-Fi",
+    href: "#",
+    icon: <FaWifi size={30} />
   },
 ];
 
@@ -98,15 +97,12 @@ export default function SideNav({ position }: SideNavProps) {
       <ul className="flex items-center space-x-3 md:space-x-0 md:justify-start md:flex-col">
         {links.map((link) => (
           <li key={link.id}>
-            <Link
-              href={link.href}
+            <div
               title={link.title}
-              className="icon-container"
-              target="_blank"
-              rel="noreferrer"
+              className="icon-container cursor-default"
             >
               {link.icon}
-            </Link>
+            </div>
           </li>
         ))}
       </ul>

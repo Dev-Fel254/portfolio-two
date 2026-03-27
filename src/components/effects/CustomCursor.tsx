@@ -15,10 +15,23 @@ const CustomCursor = () => {
       });
     };
 
+    const touchMove = (e: TouchEvent) => {
+        if (e.touches.length > 0) {
+            setMousePosition({
+                x: e.touches[0].clientX,
+                y: e.touches[0].clientY,
+            });
+        }
+    };
+
+
     window.addEventListener("mousemove", mouseMove);
+    window.addEventListener("touchmove", touchMove, { passive: true });
+
 
     return () => {
       window.removeEventListener("mousemove", mouseMove);
+      window.removeEventListener("touchmove", touchMove);
     };
   }, []);
 

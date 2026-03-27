@@ -5,21 +5,21 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 const skills = [
-  "TypeScript",
-  "JavaScript",
-  "React",
-  "React Native",
-  "Next.js",
-  "C#",
+  "Wireshark",
+  "SolarWinds",
+  "Cisco Packet Tracer",
+  "Putty",
+  "Nmap",
+  "Information Security",
   "Linux",
-  ".NET CORE",
-  "Express",
+  "Load-Balancer",
   "SQL",
   "BASH",
-  "Python",
+  "Windows & Linux",
   "Git and Github",
   "Azure",
-  "Docker"
+  "Docker",
+  "Windows"
 ];
 
 export default function AboutSection() {
@@ -43,15 +43,16 @@ export default function AboutSection() {
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="relative"
+          className="relative group"
         >
           <div className="relative w-full max-w-md mx-auto aspect-[4/5] rounded-md overflow-hidden border-2 border-gray-700 bg-gray-800">
             <Image
-              src="/profile-placeholder.jpg"
+              src="/felix.jpg"
               alt="Profile"
               fill
-              className="object-cover"
+              className="object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
             />
+             <div className="absolute inset-0 bg-blue-900/40 mix-blend-color group-hover:bg-transparent transition-all duration-300" />
           </div>
           <div className="absolute -z-10 -bottom-4 -right-4 w-full h-full border-2 border-orange-500 rounded-md" />
         </motion.div>
@@ -79,21 +80,21 @@ export default function AboutSection() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
             <div className="p-6 bg-gray-800 rounded-lg border border-gray-700">
-              <h4 className="text-center font-semibold mb-4">Frontend</h4>
+              <h4 className="text-center font-semibold mb-4">Routing</h4>
               <p className="text-center text-sm text-gray-400">
-                I leverage Next.js, React, Tailwind CSS, CSS, and Material-UI to craft visually appealing and user-friendly web interfaces.
+              Configured, managed and replaced around 42 Cisco WAN Routers, with IKEv2 VPN Tunnel.
               </p>
             </div>
             <div className="p-6 bg-gray-800 rounded-lg border border-gray-700">
-              <h4 className="text-center font-semibold mb-4">Backend</h4>
+              <h4 className="text-center font-semibold mb-4">Switching</h4>
               <p className="text-center text-sm text-gray-400">
-                I employ Node.js, .NET CORE, SQL, and MongoDB to build robust and efficient backend solutions.
+              Including most Switching technologies, such as Spanning-tree, vPC, VXLAN etc.
               </p>
             </div>
             <div className="p-6 bg-gray-800 rounded-lg border border-gray-700">
-              <h4 className="text-center font-semibold mb-4">Mobile Apps</h4>
+              <h4 className="text-center font-semibold mb-4">Network Administration</h4>
               <p className="text-center text-sm text-gray-400">
-                I harness React Native to create versatile and high-performance mobile applications for both iOS and Android platforms.
+              Administrating different types of Servers, Logging, Monitoring, Security Appliances etc.
               </p>
             </div>
           </div>

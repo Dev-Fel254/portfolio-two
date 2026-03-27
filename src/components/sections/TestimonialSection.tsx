@@ -8,23 +8,23 @@ import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io';
 const testimonials = [
   {
     id: 1,
-    name: 'Sarah Johnson',
-    position: 'Product Manager',
-    quote: 'Working with this developer was a pleasure. They delivered a high-quality product on time and was always responsive to feedback. The attention to detail and technical expertise significantly improved our project outcomes.',
+    name: 'Michael Yego',
+    position: 'Assistant Director, ICT Division – Ministry of Foreign Affairs',
+    quote: 'Felix has shown outstanding skills in network support and systems administration. His ability to quickly resolve issues, implement structured solutions, and maintain reliable ICT infrastructure made a significant impact on our operations.',
     stars: 5,
   },
   {
     id: 2,
-    name: 'Michael Chen',
-    position: 'CTO',
-    quote: 'An exceptional developer who consistently exceeds expectations. Their problem-solving abilities and dedication to clean, maintainable code set them apart. We\'ve worked on multiple projects together, and I would highly recommend them.',
+    name: 'Fredrick Ouma Akwatta',
+    position: 'Medical Practitioner – Your City Vision Center',
+    quote: 'Felix has always been reliable whenever I needed IT support. From resolving computer issues to ensuring smooth connectivity, his professionalism and responsiveness have been invaluable to my work.',
     stars: 5,
   },
   {
     id: 3,
-    name: 'Elena Rodriguez',
-    position: 'UI/UX Designer',
-    quote: 'As a designer, I appreciate working with developers who can accurately implement designs while suggesting technical improvements. Their collaborative approach made our project a success, and the final product perfectly matched our vision.',
+    name: 'David Kariuki',
+    position: 'Lecturer – Technical University of Mombasa',
+    quote: 'Felix is a highly motivated and skilled network engineer. His grasp of networking concepts, combined with his hands-on approach to problem-solving, reflects both technical competence and professionalism.',
     stars: 5,
   },
 ];
